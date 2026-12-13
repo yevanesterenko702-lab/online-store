@@ -1,0 +1,51 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robokode Admin Panel</title>
+  <button id="back-to-store" onclick="window.location.href='index.html'">
+  ← Back to Store
+</button>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>Robokode Admin Panel</h1>
+    <span>Administrator</span>
+  </header>
+
+  <nav>
+    <button id="products-tab" class="active">Products</button>
+    <button id="orders-tab">Orders</button>
+  </nav>
+
+  <main>
+    <section id="products-section">
+      <h2>Add New Product</h2>
+
+      <form id="product-form">
+        <input name="name" placeholder="Product name" required>
+        <textarea name="desc" placeholder="Description" required></textarea>
+        <input type="url" name="img" placeholder="Image URL" required>
+        <input type="number" name="price" placeholder="Price" min="0" step="0.01" required>
+        <button type="submit">Add Product</button>
+      </form>
+
+      <h2>Products</h2>
+      <div id="products-list"></div>
+    </section>
+
+    <section id="orders-section" hidden>
+      <h2>Incoming Orders</h2>
+      <button id="refresh-orders">Refresh Orders</button>
+      <div id="orders-list"></div>
+    </section>
+  </main>
+
+</body>
+</html>

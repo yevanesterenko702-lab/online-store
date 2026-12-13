@@ -3,12 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Robokode Marketplace</title>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
-  <body> 
-    <h1>hello!</h1>
-    <ul id = "products"></ul>
+  <body>
+    <h1>Robokode Marketplace</h1>
+
+    <button id="cart">🛒 Cart (<span id="cart-count">0</span>)</button>
+    <button id="admin-button" onclick="window.location.href='admin.html'">
+  Admin
+</button>
+
+    <div id="cart-box">
+      <h2>🛒 My cart</h2>
+      <button id="close-cart">✖ Close</button>
+      <ul id="cart-items"></ul>
+      <h3>Sum: <span id="total">0</span> $</h3>
+
+      <button id="checkout">Checkout</button>
+    </div>
+    <div id="order-modal" class="modal">
+      <div class="modal-content">
+        <button type="button" id="close-modal" class="close-modal">✖</button>
+
+        <h2>Checkout</h2>
+
+        <form id="customer-form">
+          <input type="text" name="name" placeholder="Your Name" required />
+
+          <input type="text" name="address" placeholder="Address" required />
+
+          <input type="tel" name="phone" placeholder="Phone Number" required />
+
+          <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+          </select>
+
+          <input type="text" name="zip" placeholder="Post Number" required />
+
+          <textarea name="order-products" readonly></textarea>
+
+          <button type="submit">Submit Order</button>
+
+          <button type="button" id="cancel-order">Cancel</button>
+        </form>
+      </div>
+    </div>
+    <input id="search" placeholder="Search..." />
+
+    <ul id="products"></ul>
   </body>
 </html>
